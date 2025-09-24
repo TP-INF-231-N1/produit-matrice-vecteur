@@ -1,0 +1,61 @@
+#include <stdio.h>
+
+#define MAX 5
+
+int main() {
+    int M[MAX][MAX];
+    int V[MAX];
+    int R[MAX];
+    int L;
+    int C;
+    int dim;
+    printf("### PRODUIT MATRICE × VECTEUR  ###\n\n");
+    printf("\nENTRER LA DIMENSION DU VECTEUR : \t");
+    scanf("%d",&dim);
+    if ( dim <= MAX ){
+        printf("\n");
+        for ( int i = 0 ; i < dim ; i++){
+            printf("V[%d] = \t", i);
+            scanf("%d",&V[i]);
+        }
+        printf("\n AFICHAGE DU VECTEUR : \n");
+        for ( int i = 0 ; i < dim ; i++){
+            printf("%d\n", V[i]);
+        }    
+        printf("\nENTRER LE NOMBRE DE LIGNES DE LA \n MATRICE : ");
+        scanf("%d", &L);
+        printf("\nENTRER LE NOMBRE DE COLONNES DE LA \n MATRICE : ");
+        scanf("%d", &C);
+        printf("\n");
+        for (int i = 0; i < L; i++) {
+            for (int j = 0; j < C; j++) {
+                printf("M1[%d][%d] = ", i, j);
+                scanf("%d", &M[i][j]);
+            }
+        }
+        printf("\n AFFICHAGE DE LA MATRICE : \n");
+        for (int i = 0; i < L; i++) {
+            for (int j = 0; j < C; j++) {
+                printf("%d\t", M[i][j]);
+            }
+            printf("\n");
+        }
+        if ( C == dim ){
+            for (int i = 0; i < L; i++) {
+                R[i] = 0;
+                for (int j = 0; j < C; j++) {
+                    R[i] += M[i][j] * V[j];
+                }
+            }
+            printf("\n LE RESULTAT  DE (M × V) EST : \n");
+            for (int i = 0; i < L; i++) {
+                printf("%d\n", R[i]);
+            }
+        } else {
+            printf("\n PRODUIT IMPOSSIBLE\n ENTRER UNE MATRICE AVEC UN NOMBRE \n DE COLONNE ÉGAL À LA DIMENSION DU \n VECTEUR\n");
+        }    
+    } else {
+    printf("\nENTRER UNE DIMENSION DE VECTEUR <= 5\n");
+    }    
+    return 0;
+}
